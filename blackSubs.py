@@ -43,7 +43,8 @@ if __name__ == '__main__':
 
     parser.add_argument(
         "-l", "--list",
-        help="Set the wordlist path"
+        help="Set the wordlist path",
+        default="subdomains.txt"
     )
     try:
         args = parser.parse_args()
