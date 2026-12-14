@@ -22,15 +22,18 @@ def sub_discovery(domain,subs):
     print(f'{MAGENTA}{BOLD}{domain}{RESET}')
     print('-' * 50)
 
-    for sub_domain in subs:
-        url = f"https://{sub_domain}.{domain}"
-        
-        try:
-            requests.get(url)
+    try:
+        for sub_domain in subs:
+            url = f"https://{sub_domain}.{domain}"
             
-            print(f'[*] {url}')
-        except requests.ConnectionError:
-            pass
+            try:
+                requests.get(url)
+                
+                print(f'[*] {url}')
+            except requests.ConnectionError:
+                pass
+    except KeyboardInterrupt:
+        exit()
 
 if __name__ == '__main__':
     
